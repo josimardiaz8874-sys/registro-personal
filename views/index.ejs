@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de personal</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1100px; margin: 40px auto; padding: 0 16px; }
+    form { max-width: 520px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select { width: 100%; padding: 8px; box-sizing: border-box; margin-top: 4px; }
+    button { margin-top: 18px; padding: 10px 18px; cursor: pointer; }
+    .error { margin-top: 20px; color: #c0392b; font-weight: bold; }
+    .ok { margin-top: 20px; color: #1e7f5c; font-weight: bold; }
+    .tabla-contenedor { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f0f0f0; }
+    h2 { margin-top: 36px; }
+    .vacio { color: #ad0606; }
+  </style>
+</head>
+<body>
+  <h1>Registro de personal</h1>
+
+  <form method="POST" action="/guardar">
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" name="nombre" value="<%= datos.nombre %>" placeholder="Ej: María Pérez">
+
+    <label for="edad">Edad</label>
+    <input type="number" id="edad" name="edad" value="<%= datos.edad %>" placeholder="Ej: 25">
+
+    <label for="ciudad">Ciudad</label>
+    <input type="text" id="ciudad" name="ciudad" value="<%= datos.ciudad %>" placeholder="Ej: Guayaquil">
+
+    <label for="telefono">Teléfono</label>
+    <input type="text" id="telefono" name="telefono" value="<%= datos.telefono %>" placeholder="Ej: 0991234567">
+
+    <label for="sexo">Sexo</label>
+    <select id="sexo" name="sexo">
+      <option value="">-- Selecciona --</option>
+      <option value="Masculino" <%= datos.sexo === "Masculino" ? "selected" : "" %>>Masculino</option>
+      <option value="Femenino" <%= datos.sexo === "Femenino" ? "selected" : "" %>>Femenino</option>
+    </select>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" value="<%= datos.email %>" placeholder="Ej: maria@correo.com">
+
+    <label for="fechanac">Fecha de nacimiento</label>
+    <input type="date" id="fechanac" name="fechanac" value="<%= datos.fechanac %>">
+
+    <label for="salario">Salario</label>
+    <input type="number" step="0.01" id="salario" name="salario" value="<%= datos.salario %>" placeholder="Ej: 850.50">
+
+    <label for="profesion">Profesión</label>
+    <input type="text" id="profesion" name="profesion" value="<%= datos.profesion %>" placeholder="Ej: Ingeniera de Sistemas">
+
+    <button type="submit">Guardar</button>
+  </form>
+
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <% if (guardado) { %>
+    <p class="ok">¡Guardado en la base de datos!</p>
+  <% } %>
+
+  <h2>Personas guardadas</h2>
+
+  <% if (personas.length === 0) { %>
+    <p class="vacio">Todavía no hay personas guardadas.</p>
+  <% } else { %>
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Ciudad</th>
+            <th>Teléfono</th>
+            <th>Sexo</th>
+            <th>Email</th>
+            <th>Fecha Nac.</th>
+            <th>Salario</th>
+            <th>Profesión</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% personas.forEach(function (p) { %>
+            <tr>
+              <td><%= p.codigo %></td>
+              <td><%= p.nombre %></td>
+              <td><%= p.edad %></td>
+              <td><%= p.ciudad %></td>
+              <td><%= p.telefono %></td>
+              <td><%= p.sexo %></td>
+              <td><%= p.email %></td>
+              <td><%= p.fechanac ? new Date(p.fechanac).toISOString().split('T')[0] : '' %></td>
+              <td>$<%= Number(p.salario).toFixed(2) %></td>
+              <td><%= p.profesion %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</body>
+</html>
